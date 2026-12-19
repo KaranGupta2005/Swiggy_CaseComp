@@ -1,0 +1,50 @@
+services:
+  # ── Katori API (Express + TypeScript) ─────────────────────────────────────
+  - type: web
+    name: katori-api
+    runtime: node
+    region: singapore
+    plan: free
+    rootDir: .
+    buildCommand: npm ci && npm run build -w @katori/shared && npm run build -w @katori/api
+    startCommand: node apps/api/dist/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: API_HOST
+        value: "0.0.0.0"
+      - key: MONGODB_URI
+        sync: false          # Set manually in Render dashboard after Atlas provisioning
+      - key: KATORI_DB_NAME
+        value: katori_dtu
+      - key: KATORI_STUDY_DB_NAME
+        value: katori_dtu_study
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_API_KEY
+        sync: false          # Optional — OCR fallback works without it
+      - key: KATORI_ML_URL
+        fromService:
+          name: katori-ml
+          type: web
+          property: host
+          envVarKey: KATORI_ML_URL_INTERNAL
+      - key: SWIGGY_MCP_URL
+        value: https://mcp.swiggy.com/food
+
+  # ── Katori ML Service (Python FastAPI) ────────────────────────────────────
+  - type: web
+    name: katori-ml
+    runtime: python
+    region: singapore
+    plan: free
+    rootDir: services/ml
+    buildCommand: pip install -r requirements.txt && python train.py
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8000"
