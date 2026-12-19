@@ -1,0 +1,9 @@
+render.yaml
+services/
+apps/api/
+deliverables/
+FINAL_SUBMISSION/
+FINAL_SUBMISSION_V2/
+node_modules/
+.data/
+*.log
