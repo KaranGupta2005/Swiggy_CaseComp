@@ -1,6 +1,0 @@
-{
-  "framework": "nextjs",
-  "installCommand": "cd ../.. && npm ci",
-  "buildCommand": "cd ../.. && npm run build -w @katori/shared && npm run build -w @katori/web",
-  "outputDirectory": ".next"
-}
