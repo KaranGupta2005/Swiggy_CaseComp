@@ -31,7 +31,6 @@ services:
           name: katori-ml
           type: web
           property: host
-          envVarKey: KATORI_ML_URL_INTERNAL
       - key: SWIGGY_MCP_URL
         value: https://mcp.swiggy.com/food
 
