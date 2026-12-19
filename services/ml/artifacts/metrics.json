@@ -1,0 +1,98 @@
+{
+  "dataset_disclosure": "Synthetic simulated campus data \u2014 NOT observed DTU student behaviour.",
+  "demand": {
+    "selected_model": "GradientBoostingRegressor",
+    "split": {
+      "train": 432,
+      "val": 144,
+      "test": 144,
+      "strategy": "time_aware_60_20_20"
+    },
+    "feature_columns": [
+      "day_of_week",
+      "menu_quality_score",
+      "price_inr",
+      "minutes_before_cutoff",
+      "hostel_active_students",
+      "is_exam_period",
+      "prev_comparable_demand",
+      "meal_type",
+      "dish_category"
+    ],
+    "baseline_mae": 3.088,
+    "models": {
+      "HistoricalAverageBaseline": {
+        "val_mae": 2.946,
+        "test_mae": 3.088,
+        "test_rmse": 3.911
+      },
+      "RandomForestRegressor": {
+        "val_mae": 2.204,
+        "test_mae": 2.019,
+        "test_rmse": 2.476
+      },
+      "GradientBoostingRegressor": {
+        "val_mae": 1.973,
+        "test_mae": 1.799,
+        "test_rmse": 2.171
+      }
+    }
+  },
+  "batch": {
+    "selected_model": "RandomForestClassifier",
+    "split": {
+      "train": 540,
+      "val": 180,
+      "test": 180,
+      "strategy": "time_aware_60_20_20"
+    },
+    "models": {
+      "LogisticRegression": {
+        "val_brier": 0.1008,
+        "test_brier": 0.0993,
+        "precision": 0.831,
+        "recall": 0.766,
+        "f1": 0.797
+      },
+      "RandomForestClassifier": {
+        "val_brier": 0.0798,
+        "test_brier": 0.0875,
+        "precision": 0.887,
+        "recall": 0.734,
+        "f1": 0.803
+      }
+    },
+    "calibration_bins": [
+      {
+        "range": "0.0-0.2",
+        "count": 81,
+        "mean_pred": 0.065,
+        "observed_rate": 0.012
+      },
+      {
+        "range": "0.2-0.4",
+        "count": 31,
+        "mean_pred": 0.287,
+        "observed_rate": 0.29
+      },
+      {
+        "range": "0.4-0.6",
+        "count": 21,
+        "mean_pred": 0.476,
+        "observed_rate": 0.524
+      },
+      {
+        "range": "0.6-0.8",
+        "count": 15,
+        "mean_pred": 0.72,
+        "observed_rate": 0.8
+      },
+      {
+        "range": "0.8-1.0",
+        "count": 32,
+        "mean_pred": 0.927,
+        "observed_rate": 0.969
+      }
+    ]
+  }
+}

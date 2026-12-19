@@ -1,0 +1,43 @@
+{
+  "name": "katori-dtu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Katori — Independent DTU student prototype for Swiggy Food for Thought Challenge 2.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c orange,cyan \"npm run dev -w @katori/api\" \"npm run dev -w @katori/web\"",
+    "dev:api": "npm run dev -w @katori/api",
+    "dev:web": "npm run dev -w @katori/web",
+    "build": "npm run build -w @katori/shared && npm run build -w @katori/api && npm run build -w @katori/web",
+    "typecheck": "npm run typecheck -w @katori/shared && npm run typecheck -w @katori/api && npm run typecheck -w @katori/web",
+    "lint": "npm run lint -w @katori/shared && npm run lint -w @katori/api && npm run lint -w @katori/web",
+    "test": "npm run build -w @katori/shared && vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "playwright test",
+    "study:export": "npm run study:export -w @katori/api --",
+    "study:clear": "npm run study:clear -w @katori/api --",
+    "deck:build": "node scripts/build-final-deck.mjs",
+    "record:walkthrough": "node scripts/produce-video.mjs",
+    "submission:build": "npm run build && node scripts/run-qa.mjs produce && node scripts/build-final-deck.mjs && node scripts/package-submission.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.1",
+    "@types/node": "^22.13.0",
+    "@types/qrcode": "^1.5.6",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.22.0",
+    "ffmpeg-static": "^5.3.0",
+    "pptxgenjs": "^4.0.1",
+    "qrcode": "^1.5.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

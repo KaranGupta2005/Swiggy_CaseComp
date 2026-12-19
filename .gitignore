@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Builds
+dist/
+.next/
+out/
+*.tsbuildinfo
+
+# Local database & study records (NEVER commit raw student responses)
+.data/
+exports/
+*.study.csv
+study-export*.csv
+study-raw*
+private-research/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+mcp-tokens*
+
+# Test & debug outputs
+coverage/
+playwright-report/
+test-results/
+tmp/
+.tmp/
+*.log
+
+# Python ML venv & large binary models
+services/ml/.venv/
+services/ml/__pycache__/
+services/ml/artifacts/*.joblib
+services/ml/artifacts/*.csv
+
+# Decks, videos & submission archives (large binary / presentation files)
+deliverables/
+FINAL_SUBMISSION/
+FINAL_SUBMISSION_V2/
+*.webm
+*.mp4
+*.pptx
+*.pdf
+*.srt
+*.zip
+deck-pages/
+katori-ai-final-deck.html
+katori-dtu-deck.html
+qa/
+mongod.log
+/mongo/
+/web/
+/api/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
